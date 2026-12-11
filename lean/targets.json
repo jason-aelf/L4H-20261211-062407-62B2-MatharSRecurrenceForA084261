@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062407-62B2-MatharSRecurrenceForA084261",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom n{2k}k!$ for $n\\in\\mathbb N=\\{0,1,2,\\dots\\}$. Then $a_0=a_1=1$, $a_2=2$, and for every integer $n\\ge3$, $2a_n-4a_{n-1}+(2-n)a_{n-2}+(n-2)a_{n-3}=0$ (an identity in $\\mathbb Z$).",
+          "title": "Mathar's recurrence for A084261",
+          "value": "OEIS A084261 is the binomial transform of the aerated factorials. Mathar conjectured a four-term linear recurrence for it in 2012, which together with the initial values determines the sequence.\n\nThe proof starts from a recurrence satisfied by the aerated factorials: twice the term three steps ahead plus twice the term two steps ahead, minus three times the term one step ahead, minus twice the current term, equals the index times the sum of the term one step ahead and the current term. It then uses Pascal's identity for binomial transforms together with a weighted binomial-sum identity to transfer it to the sequence A084261. This gives the conjecture for every index from three on."
+        },
+        "zh": {
+          "statement": "对 $n\\in\\mathbb N=\\{0,1,2,\\dots\\}$，令 $a_n=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom n{2k}k!$。则 $a_0=a_1=1$，$a_2=2$，且对每个整数 $n\\ge3$，在 $\\mathbb Z$ 中有 $2a_n-4a_{n-1}+(2-n)a_{n-2}+(n-2)a_{n-3}=0$。",
+          "title": "Mathar 对 A084261 的递推式",
+          "value": "OEIS A084261 是隔项阶乘序列的二项变换。Mathar 于 2012 年猜想它满足一个四项线性递推式，该递推式连同初值唯一确定该序列。\n\n证明从隔项阶乘序列满足的如下递推式出发：向后第三项的两倍加上向后第二项的两倍，减去向后第一项的三倍，再减去当前项的两倍，等于下标乘以向后第一项与当前项之和；借助二项变换的 Pascal 恒等式和一个加权二项和恒等式将其转化为序列 A084261 的递推式，从而对所有不小于 3 的下标证明该猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 43–50",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The recurrence was conjectured by R. J. Mathar in OEIS A084261 (2012); the sequence was introduced by Paul Barry (2003).",
+        "revision": "1fb1d8bcdbe0e0a4d8c1a05f4bdf778c113905c4",
+        "sha256": "d5523aa5885e490f1aa832881185b68492a0c0561dd0ed1a7cd3b7eaab7fbdea"
+      },
+      "state": "preparing",
+      "target_digest": "a802d0f5c260eae785b7e630b0411885666f6c23f78875500201dd3913a291ad"
+    }
+  }
 }
