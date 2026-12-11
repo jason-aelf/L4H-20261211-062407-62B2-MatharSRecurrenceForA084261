@@ -24,6 +24,30 @@
           "value": "OEIS A084261 是隔项阶乘序列的二项变换。Mathar 于 2012 年猜想它满足一个四项线性递推式，该递推式连同初值唯一确定该序列。\n\n证明从隔项阶乘序列满足的如下递推式出发：向后第三项的两倍加上向后第二项的两倍，减去向后第一项的三倍，再减去当前项的两倍，等于下标乘以向后第一项与当前项之和；借助二项变换的 Pascal 恒等式和一个加权二项和恒等式将其转化为序列 A084261 的递推式，从而对所有不小于 3 的下标证明该猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=3$ is included (gives $a_3=4$); $n<3$ is covered by the stated initial values, not by the recurrence.",
+        "correspondence": {
+          "conclusion": "$a_0=a_1=1$, $a_2=2$, and $2a_n-4a_{n-1}+(2-n)a_{n-2}+(n-2)a_{n-3}=0$ for every integer $n\\geq3$.",
+          "correspondence": "`matharA n = ∑ k ∈ range (n/2+1), choose n (2k) * k!` is exactly eq:sum (ℕ floor division gives ⌊n/2⌋, and the range is inclusive of ⌊n/2⌋). The initial values a_0=a_1=1, a_2=2 are stated as conjuncts. The recurrence `2a_n - 4a_{n-1} + (2-n)a_{n-2} + (n-2)a_{n-3} = 0` is cast to ℤ, so the coefficients 2-n and n-2 take their true integer values; under `3 ≤ n` the ℕ index subtractions n-1, n-2, n-3 are exact. The quantifier `∀ n ≥ 3` matches the source's scope, and no hypothesis is added or dropped.",
+          "definitions": "$a_n=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom n{2k}k!$ for $n\\in\\mathbb N$ (OEIS A084261). Only binomial coefficients and factorials are used; these are standard Mathlib.",
+          "hypotheses": "Only $n\\geq3$ for the recurrence (so that all indices $n-1,n-2,n-3$ are nonnegative).",
+          "reviewer": "site-review-sU-Ci8mty-gFEiR2h-pEPZqIQbUrB_yMUeFODxpYie4",
+          "scope": "Original curated target direct-bcf71b352c0a03eb61c923f5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $a_n=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom n{2k}k!$ for $n\\in\\mathbb N=\\{0,1,2,\\dots\\}$. Then $a_0=a_1=1$, $a_2=2$, and for every integer $n\\ge3$, $2a_n-4a_{n-1}+(2-n)a_{n-2}+(n-2)a_{n-3}=0$ (an identity in $\\mathbb Z$)."
+        },
+        "dependencies": "Pascal's identity for binomial transforms, the seed recurrence $2b_{k+3}+2b_{k+2}-3b_{k+1}-2b_k=k(b_{k+1}+b_k)$ for aerated factorials, and a weighted binomial-sum identity (all proved in the note).",
+        "domains": "$n$ ranges over the natural numbers; $a_n$ is a natural number; the recurrence is an identity in $\\mathbb Z$ (the coefficients $2-n$ may be negative).",
+        "evidence": {
+          "audit_sha256": "bee9bc745d29eda411c4ac00bb69380a677c121cee4154b0bd71887a71eabe53",
+          "owner_pull_request": 1,
+          "proposal_sha256": "808a0d1ffb62469e04e26d14cb14fe21854cefd10e3fa2e2d09febd39d452958"
+        },
+        "nonvacuity": "Every $n\\geq3$ is an instance; the paper notes the first two admissible indices give $a_3=4$ and $a_4=9$.",
+        "preparer": "site-publication-1fb1d8bcdbe0e0a4d8c1a05f4bdf778c113905c4",
+        "reviewer": "site-review-sU-Ci8mty-gFEiR2h-pEPZqIQbUrB_yMUeFODxpYie4",
+        "source_sha256": "d5523aa5885e490f1aa832881185b68492a0c0561dd0ed1a7cd3b7eaab7fbdea",
+        "target_digest": "a802d0f5c260eae785b7e630b0411885666f6c23f78875500201dd3913a291ad"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "1fb1d8bcdbe0e0a4d8c1a05f4bdf778c113905c4",
         "sha256": "d5523aa5885e490f1aa832881185b68492a0c0561dd0ed1a7cd3b7eaab7fbdea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a802d0f5c260eae785b7e630b0411885666f6c23f78875500201dd3913a291ad"
     }
   }
